@@ -1,0 +1,48 @@
+@(error: Option[String] = None, formUrl: String = "", formTitle: String = "", formDesc: String = "", formTags: String = "")
+
+@main("Add Bookmark") {
+
+<div class="page-header">
+  <h1>Add Bookmark</h1>
+  <p>Save a new link with tags for easy discovery later.</p>
+</div>
+
+@error.map { msg =>
+  <div class="error-msg">@msg</div>
+}
+
+<div class="form-card">
+  <form method="post" action="/add">
+    <div class="form-group">
+      <label for="url">URL</label>
+      <input type="url" id="url" name="url" value="@formUrl"
+             placeholder="https://example.com" required autofocus>
+    </div>
+
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" value="@formTitle"
+             placeholder="A descriptive title" required>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description <span style="font-weight:400;text-transform:none;">(optional)</span></label>
+      <textarea id="description" name="description"
+                placeholder="What is this page about?">@formDesc</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="tags">Tags</label>
+      <input type="text" id="tags" name="tags" value="@formTags"
+             placeholder="scala, web, programming">
+      <p class="hint">Comma-separated tag names. Existing tags are reused automatically.</p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save Bookmark</button>
+      <a href="/" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+}

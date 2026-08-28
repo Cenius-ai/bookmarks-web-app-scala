@@ -1,0 +1,61 @@
+@import bookmarks.Bookmark
+@(bookmarks: Seq[Bookmark], allTags: Seq[(String, Int)], currentTag: Option[String])
+
+@main("Bookmarks", currentTag) {
+
+<div class="page-header">
+  <h1>
+    @currentTag match {
+      case Some(tag) => {Bookmarks tagged &ldquo;@tag&rdquo;}
+      case None => {All Bookmarks}
+    }
+  </h1>
+  <p>@bookmarks.length bookmark@if(bookmarks.length != 1){s}</p>
+</div>
+
+@if(allTags.nonEmpty) {
+<div class="filter-bar">
+  <span class="label">Tags</span>
+  @for((tag, count) <- allTags) {
+    <a href="/?tag=@java.net.URLEncoder.encode(tag, "UTF-8")"
+       class="tag-pill @if(currentTag.contains(tag)){active}">
+      @tag<span class="count">@count</span>
+    </a>
+  }
+  @if(currentTag.isDefined) {
+    <a href="/" class="clear-filter">&larr; clear filter</a>
+  }
+</div>
+}
+
+@if(bookmarks.isEmpty) {
+<div class="empty-state">
+  <h2>@currentTag match {
+    case Some(tag) => {No bookmarks tagged &ldquo;@tag&rdquo;}
+    case None => {No bookmarks yet}
+  }</h2>
+  <p><a href="/add">Add your first bookmark</a></p>
+</div>
+} else {
+<div class="bookmark-list">
+  @for(bm <- bookmarks) {
+  <article class="bookmark-card">
+    <a href="@bm.url" class="bm-title" rel="noopener noreferrer" target="_blank">@bm.title</a>
+    <span class="bm-url">@bm.url</span>
+    @bm.description.map { desc =>
+      <p class="bm-desc">@desc</p>
+    }
+    @if(bm.tags.nonEmpty) {
+    <div class="bm-tags">
+      @for(tag <- bm.tags) {
+        <a href="/?tag=@java.net.URLEncoder.encode(tag, "UTF-8")" class="bm-tag">@tag</a>
+      }
+    </div>
+    }
+    <div class="bm-meta">Added @bm.createdAt</div>
+  </article>
+  }
+</div>
+}
+
+}
