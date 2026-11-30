@@ -68,7 +68,7 @@ _Full guide: [`USAGE.md`](USAGE.md)_
 
 ## Architecture
 
-A self-contained Scala project (74 files): top-level directories include `data/`, `project/`, `src/`. Kick off `./install.sh` to pull packages and seed the database, then the app is up. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
+A self-contained Scala project (22 files): top-level directories include `data/`, `project/`, `src/`. Kick off `./install.sh` to pull packages and seed the database, then the app is up. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
